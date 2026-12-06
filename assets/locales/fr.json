@@ -1851,6 +1851,19 @@
       "disc": "Entend les mobiles jusqu'à environ {{p80}} (80 % de {{n}} pings de découverte), la moitié à moins de {{p50}}",
       "firstHop": "Entend les mobiles jusqu'à environ {{p80}} (80 % de {{n}} pings de wardriving), la moitié à moins de {{p50}}",
       "newest": "Dernier échantillon {{date}}"
+    },
+    "signalStripping": {
+      "brokerExplain": "{{broker}} retire le SNR et le RSSI. Les observations et les paquets qui passent par ce serveur n'auront pas de données de signal. Pour qu'elles soient incluses, l'administrateur de ce serveur MQTT doit en modifier la configuration.",
+      "brokerLabel": "{{broker}} retire les données de signal",
+      "observerExplain": "Aucun des serveurs MQTT de cet observateur n'envoie de données de signal (SNR et RSSI). Ses observations et ses paquets n'en auront pas. Pour qu'elles soient incluses, l'administrateur du serveur MQTT doit en modifier la configuration.",
+      "observerLabel": "Pas de données de signal",
+      "pollerTitle": "Interrogation sans données de signal",
+      "pollerBrokers_one": "Le serveur MQTT de cet observateur retire le SNR et le RSSI : {{brokers}}",
+      "pollerBrokers_other": "Les serveurs MQTT de cet observateur retirent le SNR et le RSSI : {{brokers}}",
+      "pollerNoNames": "Le serveur MQTT de cet observateur retire le SNR et le RSSI.",
+      "pollerBackup": "Il peut quand même interroger, mais pour chaque répéteur il n'est choisi que si aucun observateur avec des données de signal n'entend ce répéteur. Sinon, il reste en réserve.",
+      "heardNoSignal_one": "Entendu directement {{count}} fois, sans données de signal",
+      "heardNoSignal_other": "Entendu directement {{count}} fois, sans données de signal"
     }
   }
 }

@@ -126,6 +126,71 @@ class NodePollerSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = BeaconColors.of(context);
+    final body = _body(colors);
+    if (data['signalMissing'] != true) return body;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [_signalMissing(colors), body],
+    );
+  }
+
+  /// Why this observer is only a backup poller: its feed carries no SNR or RSSI.
+  Widget _signalMissing(BeaconColors colors) {
+    final brokers = [
+      for (final b
+          in data['strippingBrokers'] is List
+              ? data['strippingBrokers'] as List
+              : const [])
+        if (textOf(b).isNotEmpty) textOf(b),
+    ];
+    final style = TextStyle(fontSize: 12, height: 1.35, color: colors.normal);
+    return Container(
+      key: const ValueKey('poller-signal-missing'),
+      margin: const EdgeInsets.symmetric(vertical: 7),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: colors.warning.withValues(alpha: .08),
+        border: Border.all(color: colors.warning.withValues(alpha: .45)),
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.error_outline, size: 16, color: colors.warning),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  trKey('signalStripping.pollerTitle'),
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: colors.warning,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  brokers.isEmpty
+                      ? trKey('signalStripping.pollerNoNames')
+                      : _fill('signalStripping.pollerBrokers', {
+                          'count': brokers.length,
+                          'brokers': brokers.join(', '),
+                        }),
+                  style: style,
+                ),
+                const SizedBox(height: 4),
+                Text(trKey('signalStripping.pollerBackup'), style: style),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _body(BeaconColors colors) {
     final claim = data['claim'] is Map ? object(data['claim']) : null;
     final foreignReadings = (number(data['foreignReadings24h']) ?? 0).round();
     if (isLocalPollerAnswer(data)) return _local(colors, foreignReadings);
@@ -572,6 +637,8 @@ class NodePollerSection extends StatelessWidget {
     final state = _state(t, colors);
     final snr = number(t['claimedSnr']);
     final evidence = (number(t['evidenceCount']) ?? 0).round();
+    // Adverts heard on a feed that strips signal data come with no SNR.
+    final evidenceSnr = number(t['evidenceSnr']);
     final signal = snr == null
         ? colors.normal
         : snr >= 10
@@ -745,12 +812,16 @@ class NodePollerSection extends StatelessWidget {
             if (!local) const SizedBox(height: 7),
             if (!local)
               Text(
-                evidence > 0
-                    ? _fill('nodePoller.evidence', {
+                evidence == 0
+                    ? trKey('nodePoller.noEvidence')
+                    : evidenceSnr == null
+                    ? _fill('signalStripping.heardNoSignal', {
                         'count': evidence,
-                        'snr': _snr(t['evidenceSnr']),
                       })
-                    : trKey('nodePoller.noEvidence'),
+                    : _fill('nodePoller.evidence', {
+                        'count': evidence,
+                        'snr': _snr(evidenceSnr),
+                      }),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(

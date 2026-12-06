@@ -301,6 +301,65 @@ void main() {
     expect(quiet.evaluate().length, answering.evaluate().length - 1);
   });
 
+  testWidgets('a feed without signal data is named above the slots', (
+    tester,
+  ) async {
+    await pump(tester, answer());
+    expect(find.byKey(const ValueKey('poller-signal-missing')), findsNothing);
+
+    await pump(tester, {
+      ...answer(),
+      'signalMissing': true,
+      'strippingBrokers': ['broker-a'],
+    });
+    expect(find.text('Polling without signal data'), findsOneWidget);
+    expect(
+      find.text("This observer's MQTT server strips SNR and RSSI: broker-a"),
+      findsOneWidget,
+    );
+    expect(
+      find.text(
+        'It can still poll, but for each repeater it is only picked when no '
+        'observer with signal data can hear that repeater. Otherwise it '
+        'stands by as backup.',
+      ),
+      findsOneWidget,
+    );
+    expect(
+      tester.getTopLeft(find.text('Polling without signal data')).dy,
+      lessThan(
+        tester.getTopLeft(find.byKey(const ValueKey('poller-meter'))).dy,
+      ),
+    );
+
+    await pump(tester, {
+      ...answer(),
+      'signalMissing': true,
+      'strippingBrokers': ['broker-a', 'broker-b'],
+    });
+    expect(
+      find.text(
+        "This observer's MQTT servers strip SNR and RSSI: broker-a, broker-b",
+      ),
+      findsOneWidget,
+    );
+
+    // The flag without names, and on an observer with no claim.
+    await pump(tester, {'claim': null, 'targets': [], 'signalMissing': true});
+    expect(
+      find.text("This observer's MQTT server strips SNR and RSSI."),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('adverts heard without signal data say so', (tester) async {
+    await pump(tester, answer(targets: [target(evidenceCount: 7)]));
+    expect(find.text('Heard directly 7 times, no signal data'), findsOneWidget);
+    await pump(tester, answer(targets: [target(evidenceCount: 1)]));
+    expect(find.text('Heard directly 1 time, no signal data'), findsOneWidget);
+  });
+
   testWidgets('the stats and evidence lines fill in or say never', (
     tester,
   ) async {

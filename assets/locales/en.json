@@ -1800,6 +1800,19 @@
       "disc": "Hears mobiles to about {{p80}} (80% of {{n}} discovery pings), half within {{p50}}",
       "firstHop": "Hears mobiles to about {{p80}} (80% of {{n}} wardriving pings), half within {{p50}}",
       "newest": "Newest sample {{date}}"
+    },
+    "signalStripping": {
+      "brokerExplain": "{{broker}} strips SNR and RSSI. Observations and packets that arrive through it will lack signal data. If you want it included, the administrator of that MQTT server has to change its setup.",
+      "brokerLabel": "{{broker}} strips signal data",
+      "observerExplain": "None of this observer's MQTT servers send signal data (SNR and RSSI). Its observations and packets will lack it. If you want it included, the administrator of the MQTT server has to change its setup.",
+      "observerLabel": "No signal data",
+      "pollerTitle": "Polling without signal data",
+      "pollerBrokers_one": "This observer's MQTT server strips SNR and RSSI: {{brokers}}",
+      "pollerBrokers_other": "This observer's MQTT servers strip SNR and RSSI: {{brokers}}",
+      "pollerNoNames": "This observer's MQTT server strips SNR and RSSI.",
+      "pollerBackup": "It can still poll, but for each repeater it is only picked when no observer with signal data can hear that repeater. Otherwise it stands by as backup.",
+      "heardNoSignal_one": "Heard directly {{count}} time, no signal data",
+      "heardNoSignal_other": "Heard directly {{count}} times, no signal data"
     }
   }
 }

@@ -1800,6 +1800,19 @@
       "disc": "Hör mobila enheter upp till cirka {{p80}} (80 % av {{n}} discovery-pingar), hälften inom {{p50}}",
       "firstHop": "Hör mobila enheter upp till cirka {{p80}} (80 % av {{n}} wardriving-pingar), hälften inom {{p50}}",
       "newest": "Senaste mätning {{date}}"
+    },
+    "signalStripping": {
+      "brokerExplain": "{{broker}} tar bort SNR och RSSI. Observationer och paket som kommer via den saknar signaldata. Om du vill ha med dem måste administratören för den MQTT-servern ändra dess inställningar.",
+      "brokerLabel": "{{broker}} tar bort signaldata",
+      "observerExplain": "Ingen av den här observatörens MQTT-servrar skickar signaldata (SNR och RSSI). Dess observationer och paket kommer att sakna dem. Om du vill ha med dem måste administratören för MQTT-servern ändra dess inställningar.",
+      "observerLabel": "Inga signaldata",
+      "pollerTitle": "Avläser utan signaldata",
+      "pollerBrokers_one": "Den här observatörens MQTT-server tar bort SNR och RSSI: {{brokers}}",
+      "pollerBrokers_other": "Den här observatörens MQTT-servrar tar bort SNR och RSSI: {{brokers}}",
+      "pollerNoNames": "Den här observatörens MQTT-server tar bort SNR och RSSI.",
+      "pollerBackup": "Den kan fortfarande avläsa, men för varje repeater väljs den bara när ingen observatör med signaldata hör den repeatern. Annars står den som reserv.",
+      "heardNoSignal_one": "Hörd direkt {{count}} gång, inga signaldata",
+      "heardNoSignal_other": "Hörd direkt {{count}} gånger, inga signaldata"
     }
   }
 }
