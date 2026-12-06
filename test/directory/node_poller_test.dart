@@ -319,9 +319,9 @@ void main() {
     );
     expect(
       find.text(
-        'It can still poll, but for each repeater it is only picked when no '
-        'observer with signal data can hear that repeater. Otherwise it '
-        'stands by as backup.',
+        'It can still poll. For a repeater it heard without signal data, it is '
+        'only picked when no healthy observer with signal data can hear that '
+        'repeater. Otherwise it stands by as backup.',
       ),
       findsOneWidget,
     );
@@ -350,7 +350,45 @@ void main() {
       find.text("This observer's MQTT server strips SNR and RSSI."),
       findsOneWidget,
     );
+    expect(find.textContaining('stands by as backup'), findsNothing);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the election line is left out off this server\'s election', (
+    tester,
+  ) async {
+    const flags = {
+      'signalMissing': true,
+      'strippingBrokers': ['broker-a'],
+    };
+    Future<void> expectNoElectionLine() async {
+      expect(find.text('Polling without signal data'), findsOneWidget);
+      expect(
+        find.text("This observer's MQTT server strips SNR and RSSI: broker-a"),
+        findsOneWidget,
+      );
+      expect(find.textContaining('stands by as backup'), findsNothing);
+      expect(tester.takeException(), isNull);
+    }
+
+    // Local mode: repeaters but no claim.
+    await pump(tester, {
+      'claim': null,
+      'readings24h': 4,
+      'targets': [target()],
+      ...flags,
+    });
+    expect(find.byKey(const ValueKey('poller-local-note')), findsOneWidget);
+    await expectNoElectionLine();
+
+    // A claim made for another server.
+    final base = answer(targets: [target()]);
+    await pump(tester, {
+      ...base,
+      'claim': {...object(base['claim']), 'foreign': true},
+      ...flags,
+    });
+    await expectNoElectionLine();
   });
 
   testWidgets('adverts heard without signal data say so', (tester) async {

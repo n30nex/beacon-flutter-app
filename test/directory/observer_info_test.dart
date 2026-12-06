@@ -136,13 +136,18 @@ void main() {
   group('brokers that strip signal data', () {
     const hour = 3600000;
     const now = 1791109800000;
-    Map<String, dynamic> broker(String name, {int ago = hour, bool? strips}) =>
-        {
-          'name': name,
-          'lastSeenAt': now - ago,
-          'lastPacketAt': now - ago,
-          'stripsSignal': ?strips,
-        };
+    // packetAgo: null for a broker that never delivered a packet.
+    Map<String, dynamic> broker(
+      String name, {
+      int ago = hour,
+      int? packetAgo = hour,
+      bool? strips,
+    }) => {
+      'name': name,
+      'lastSeenAt': now - ago,
+      'lastPacketAt': packetAgo == null ? 0 : now - packetAgo,
+      'stripsSignal': ?strips,
+    };
 
     test('a broker is stale after a day, else strips, else ok', () {
       expect(brokerSignal(broker('broker-a'), now), BrokerSignal.ok);
@@ -179,17 +184,45 @@ void main() {
         ], now),
         isFalse,
       );
-      // A stale broker does not count either way.
+      // A broker with no packet in the last day does not count either way.
       expect(
         observerLacksSignal([
           broker('broker-a', strips: true),
-          broker('broker-b', ago: 30 * hour),
+          broker('broker-b', ago: 30 * hour, packetAgo: 30 * hour),
         ], now),
         isTrue,
       );
       expect(
         observerLacksSignal([
+          broker('broker-a', packetAgo: 30 * hour, strips: true),
+        ], now),
+        isFalse,
+      );
+      // Seen through status messages only: it must not keep the warning off.
+      expect(
+        observerLacksSignal([
+          broker('broker-a', strips: true),
+          broker('broker-b', packetAgo: null),
+        ], now),
+        isTrue,
+      );
+      expect(
+        observerLacksSignal([
+          broker('broker-a', strips: true),
+          {'name': 'broker-b', 'lastSeenAt': now},
+        ], now),
+        isTrue,
+      );
+      // Packets count even when the last status is older than a day.
+      expect(
+        observerLacksSignal([
           broker('broker-a', ago: 30 * hour, strips: true),
+        ], now),
+        isTrue,
+      );
+      expect(
+        observerLacksSignal([
+          broker('broker-a', packetAgo: null, strips: true),
         ], now),
         isFalse,
       );
@@ -264,7 +297,7 @@ void main() {
     ) async {
       await pump(tester, [
         broker('broker-a', strips: true),
-        broker('broker-b', ago: 30 * hour),
+        broker('broker-b', packetAgo: null),
       ]);
       await tester.tap(find.byKey(const ValueKey('observer-no-signal')));
       await tester.pump(const Duration(milliseconds: 100));

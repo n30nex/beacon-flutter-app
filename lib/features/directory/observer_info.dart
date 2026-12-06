@@ -32,13 +32,16 @@ BrokerSignal brokerSignal(Json broker, int now) {
   return broker['stripsSignal'] == true ? BrokerSignal.strips : BrokerSignal.ok;
 }
 
-/// Every broker heard in the last day strips SNR and RSSI.
+/// Every broker that delivered a packet in the last day strips SNR and RSSI.
+/// Status messages alone do not count: they carry no signal data either way.
 bool observerLacksSignal(List<Json> brokers, int now) {
-  final heard = [
+  final delivering = [
     for (final b in brokers)
-      if (brokerSignal(b, now) case final s when s != BrokerSignal.stale) s,
+      if (number(b['lastPacketAt']) case final at?
+          when at > 0 && now - at <= 24 * 60 * 60 * 1000)
+        b['stripsSignal'] == true,
   ];
-  return heard.isNotEmpty && heard.every((s) => s == BrokerSignal.strips);
+  return delivering.isNotEmpty && delivering.every((strips) => strips);
 }
 
 class ObserverInfo extends StatelessWidget {

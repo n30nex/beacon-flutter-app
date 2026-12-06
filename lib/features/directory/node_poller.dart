@@ -143,6 +143,9 @@ class NodePollerSection extends StatelessWidget {
               : const [])
         if (textOf(b).isNotEmpty) textOf(b),
     ];
+    // Only a claim made for this server takes part in its election.
+    final elected =
+        data['claim'] is Map && object(data['claim'])['foreign'] != true;
     final style = TextStyle(fontSize: 12, height: 1.35, color: colors.normal);
     return Container(
       key: const ValueKey('poller-signal-missing'),
@@ -180,8 +183,10 @@ class NodePollerSection extends StatelessWidget {
                         }),
                   style: style,
                 ),
-                const SizedBox(height: 4),
-                Text(trKey('signalStripping.pollerBackup'), style: style),
+                if (elected) ...[
+                  const SizedBox(height: 4),
+                  Text(trKey('signalStripping.pollerBackup'), style: style),
+                ],
               ],
             ),
           ),

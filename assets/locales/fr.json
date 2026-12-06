@@ -1861,7 +1861,7 @@
       "pollerBrokers_one": "Le serveur MQTT de cet observateur retire le SNR et le RSSI : {{brokers}}",
       "pollerBrokers_other": "Les serveurs MQTT de cet observateur retirent le SNR et le RSSI : {{brokers}}",
       "pollerNoNames": "Le serveur MQTT de cet observateur retire le SNR et le RSSI.",
-      "pollerBackup": "Il peut quand même interroger, mais pour chaque répéteur il n'est choisi que si aucun observateur avec des données de signal n'entend ce répéteur. Sinon, il reste en réserve.",
+      "pollerBackup": "Il peut quand même interroger. Pour un répéteur qu'il a entendu sans données de signal, il n'est choisi que si aucun observateur en bon état avec des données de signal n'entend ce répéteur. Sinon, il reste en réserve.",
       "heardNoSignal_one": "Entendu directement {{count}} fois, sans données de signal",
       "heardNoSignal_other": "Entendu directement {{count}} fois, sans données de signal"
     }

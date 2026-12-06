@@ -1810,7 +1810,7 @@
       "pollerBrokers_one": "This observer's MQTT server strips SNR and RSSI: {{brokers}}",
       "pollerBrokers_other": "This observer's MQTT servers strip SNR and RSSI: {{brokers}}",
       "pollerNoNames": "This observer's MQTT server strips SNR and RSSI.",
-      "pollerBackup": "It can still poll, but for each repeater it is only picked when no observer with signal data can hear that repeater. Otherwise it stands by as backup.",
+      "pollerBackup": "It can still poll. For a repeater it heard without signal data, it is only picked when no healthy observer with signal data can hear that repeater. Otherwise it stands by as backup.",
       "heardNoSignal_one": "Heard directly {{count}} time, no signal data",
       "heardNoSignal_other": "Heard directly {{count}} times, no signal data"
     }

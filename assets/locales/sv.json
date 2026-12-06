@@ -1810,7 +1810,7 @@
       "pollerBrokers_one": "Den här observatörens MQTT-server tar bort SNR och RSSI: {{brokers}}",
       "pollerBrokers_other": "Den här observatörens MQTT-servrar tar bort SNR och RSSI: {{brokers}}",
       "pollerNoNames": "Den här observatörens MQTT-server tar bort SNR och RSSI.",
-      "pollerBackup": "Den kan fortfarande avläsa, men för varje repeater väljs den bara när ingen observatör med signaldata hör den repeatern. Annars står den som reserv.",
+      "pollerBackup": "Den kan fortfarande avläsa. För en repeater som den har hört utan signaldata väljs den bara när ingen fungerande observatör med signaldata hör den repeatern. Annars står den som reserv.",
       "heardNoSignal_one": "Hörd direkt {{count}} gång, inga signaldata",
       "heardNoSignal_other": "Hörd direkt {{count}} gånger, inga signaldata"
     }
