@@ -1,0 +1,9 @@
+name: mcoimg
+description: Local MCOimg codec and painters for Beacon.
+version: 0.1.0
+publish_to: none
+environment:
+  sdk: ^3.13.4
+dependencies:
+  flutter:
+    sdk: flutter
