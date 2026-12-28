@@ -29,7 +29,8 @@ val signingKeyPassword = System.getenv("SIGNING_KEY_PASSWORD") ?: keystoreProper
 
 android {
     namespace = "meshcorebeacon.app"
-    compileSdk = flutter.compileSdkVersion
+    // Keep the API 37 floor required by flutter_local_notifications 23 when Flutter defaults to 36.
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
