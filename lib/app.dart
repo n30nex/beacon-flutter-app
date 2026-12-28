@@ -29,6 +29,7 @@ import 'features/directory/directory.dart';
 import 'features/map/map_screen.dart';
 import 'features/packets/packet_detail.dart';
 import 'features/packets/packet_screen.dart';
+import 'features/pictures/picture_message.dart';
 import 'features/settings/settings_page.dart';
 
 class BeaconApp extends StatefulWidget {
@@ -206,6 +207,10 @@ class _BeaconAppState extends State<BeaconApp> with WidgetsBindingObserver {
       gate: gate,
       child: MaterialApp(
         navigatorKey: navigator,
+        builder: (context, child) => PictureDefaults(
+          automatic: widget.preferences.autoPictures,
+          child: child!,
+        ),
         debugShowCheckedModeBanner: false,
         title: 'BEACON',
         theme: BeaconTheme.resolve(widget.preferences.themeId),

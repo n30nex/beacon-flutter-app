@@ -117,6 +117,12 @@ class SettingsPage extends StatelessWidget {
             trailing: const Icon(Icons.chevron_right, size: 20),
             onTap: () => _pickLanguage(context),
           ),
+          SwitchListTile(
+            secondary: const Icon(Icons.image_outlined, size: 21),
+            title: Text(tr('Show pictures automatically')),
+            value: preferences.autoPictures,
+            onChanged: preferences.setAutoPictures,
+          ),
           const SizedBox(height: 12),
           const Divider(),
           _heading(context, tr('About')),

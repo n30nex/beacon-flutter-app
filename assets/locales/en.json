@@ -1,6 +1,13 @@
 {
   "name": "English",
   "translation": {
+    "pictures": {
+      "automatic": "Show pictures automatically",
+      "view": "View image",
+      "hide": "Hide image",
+      "showRaw": "Show raw",
+      "hideRaw": "Hide raw"
+    },
     "language": {
       "label": "Language",
       "help": "Choose a language."

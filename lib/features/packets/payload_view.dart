@@ -6,6 +6,7 @@ import '../../core/json.dart';
 import '../../core/sheet.dart';
 import '../../core/strings.dart';
 import '../../core/theme.dart';
+import '../pictures/picture_message.dart';
 import 'packet_model.dart';
 import 'path_hop.dart';
 
@@ -388,6 +389,12 @@ class PacketPayloadView extends StatelessWidget {
     showValueSheet(context, title: title, value: value);
   }
 
+  Widget _message(dynamic value) {
+    final fallback = _field('Message', value);
+    if (value is! String || value.isEmpty) return fallback;
+    return PictureMessage(text: value, detail: true, fallback: fallback);
+  }
+
   Widget _group(Json payload) {
     final decrypted = object(payload['decrypted']);
     return _fields([
@@ -408,7 +415,9 @@ class PacketPayloadView extends StatelessWidget {
         _status(tr('Decrypted')),
         _field(tr('Sender'), decrypted['sender']),
         if (decrypted['content'] != null)
-          _field(tr('Message'), decrypted['content']),
+          payload['type'] == 'GROUP_TEXT'
+              ? _message(decrypted['content'])
+              : _field('Message', decrypted['content']),
         if (decrypted['sentAt'] != null)
           _field(
             tr('Sent at'),
@@ -467,7 +476,8 @@ class PacketPayloadView extends StatelessWidget {
 
     switch (type) {
       case 'TEXT_MESSAGE':
-        add('message', 'Message');
+        known.add('message');
+        fields.add(_message(decrypted['message']));
         add('timestamp', 'Timestamp', timestamp: true);
         add('attempt', 'Attempt');
         add('flags', 'Flags');

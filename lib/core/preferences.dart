@@ -15,6 +15,7 @@ class Preferences extends ChangeNotifier {
   String? _activeUrl;
   String themeId = 'neutral-blue';
   String language = 'en';
+  bool autoPictures = false;
   BeaconInstance? get active {
     for (final server in servers) {
       if (server.url == _activeUrl) return server;
@@ -44,6 +45,7 @@ class Preferences extends ChangeNotifier {
     result._activeUrl = result._store.getString('beacon.active');
     result.themeId = result._store.getString('beacon.theme') ?? 'neutral-blue';
     result.language = result._store.getString('beacon.language') ?? 'en';
+    result.autoPictures = result._store.get('beacon.autoPictures') == true;
     return result;
   }
 
@@ -201,6 +203,12 @@ class Preferences extends ChangeNotifier {
     themeId = id;
     await _store.setString('beacon.theme', id);
     notifyListeners();
+  }
+
+  Future<void> setAutoPictures(bool enabled) async {
+    autoPictures = enabled;
+    notifyListeners();
+    await _store.setBool('beacon.autoPictures', enabled);
   }
 
   Future<void> setLanguage(String code) async {

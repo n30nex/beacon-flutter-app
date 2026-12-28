@@ -14,6 +14,7 @@ import '../analytics/charts.dart';
 import '../analytics/observer_charts.dart';
 import '../atlas/atlas.dart' show resolveObserverNode;
 import '../atlas/atlas_widgets.dart' show AtlasSegmented;
+import '../pictures/picture_message.dart';
 import 'directory_widgets.dart';
 import 'foreign_source.dart';
 import 'meshmapper_section.dart';
@@ -1403,9 +1404,12 @@ class _EntityDetailScreenState extends State<EntityDetailScreen>
                 ],
               ),
               const SizedBox(height: 3),
-              SelectableText(
-                textOf(m['content']),
-                style: const TextStyle(fontSize: 12),
+              PictureMessage(
+                text: textOf(m['content']),
+                fallback: SelectableText(
+                  textOf(m['content']),
+                  style: const TextStyle(fontSize: 12),
+                ),
               ),
             ],
           ),

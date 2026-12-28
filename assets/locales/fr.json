@@ -1,6 +1,13 @@
 {
   "name": "Français",
   "translation": {
+    "pictures": {
+      "automatic": "Afficher automatiquement les images",
+      "view": "Voir l’image",
+      "hide": "Masquer l’image",
+      "showRaw": "Voir le texte brut",
+      "hideRaw": "Masquer le texte brut"
+    },
     "language": {
       "label": "Langue",
       "help": "Choisissez une langue."
