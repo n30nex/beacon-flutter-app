@@ -9,9 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-// MeshCore Open #739 interoperability fixtures.
-const coffee3 = r'im3:wZV"eLAAXLAAAA:CE"AABtuWQAAA5FEABAAAAAAAAAoz%ZSAdZ>MozAAJ=0m|MCtEmb$&F0kY$72gA8)0m$BCt0mb$nG0kb$72AAfz%ZSA8Moz%Z3BAAAAAAA';
-const coffee4 = r'im4:dZI@@X"S[JQAAABAAA:CE"AA5F:CCAAA%F:CAAAAAAAAnz%Z3B6y%Z>MBAa$O=(ZaSN=dbS"Emb$&F0Eb$;GyWb$O=TDQ$O=lDC"%Z>MuW>Moz%ZAAA';
+import 'picture_examples.dart';
 
 Widget packet(String type, String text) => MaterialApp(
   home: Scaffold(
@@ -66,15 +64,18 @@ void main() {
     expect(identical(readPicture(coffee3), readPicture(' $coffee3 ')), isTrue);
   });
 
-  test('requires an explicit preference and remembers a later opt-out', () async {
-    SharedPreferences.setMockInitialValues({});
-    final prefs = await Preferences.load();
-    expect(prefs.autoPictures, isFalse);
-    await prefs.setAutoPictures(true);
-    expect((await Preferences.load()).autoPictures, isTrue);
-    await prefs.setAutoPictures(false);
-    expect((await Preferences.load()).autoPictures, isFalse);
-  });
+  test(
+    'requires an explicit preference and remembers a later opt-out',
+    () async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await Preferences.load();
+      expect(prefs.autoPictures, isFalse);
+      await prefs.setAutoPictures(true);
+      expect((await Preferences.load()).autoPictures, isTrue);
+      await prefs.setAutoPictures(false);
+      expect((await Preferences.load()).autoPictures, isFalse);
+    },
+  );
 
   testWidgets('channel controls handle taps without opening the packet', (
     tester,

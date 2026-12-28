@@ -94,7 +94,10 @@ class _DrawingControlsState extends State<_DrawingControls> {
           LayoutBuilder(
             builder: (context, box) {
               final edge = math.max(picture.width, picture.height);
-              final scale = (math.min(256.0, box.maxWidth) ~/ edge).clamp(1, 16);
+              final scale = (math.min(256.0, box.maxWidth) ~/ edge).clamp(
+                1,
+                16,
+              );
               return Semantics(
                 image: true,
                 label: size,
